@@ -1316,3 +1316,101 @@ textarea:focus-visible {
   color: #365741;
   font-weight: 700;
 }
+#adminTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#adminTabs button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 6px;
+  font-size: 14px;
+}
+.inactive-items {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.inactive-items summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: #777;
+  font-weight: 500;
+}
+
+.inactive-items[open] summary {
+  margin-bottom: 12px;
+}
+/* 대여 물품 등록 입력창 */
+.item-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 65px auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.item-add-form input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #dcd5cb;
+  border-radius: 10px;
+  background: #fffdfb;
+  font: inherit;
+  font-size: 14px;
+}
+
+.item-add-form button {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* 대여 물품 목록 */
+#itemSettingsContent .inventory-edit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fffdfb;
+  border: none;
+  border-bottom: 1px solid #e7e0d7;
+  border-radius: 0;
+  padding: 12px 10px;
+  margin: 0;
+}
+
+#itemSettingsContent .inventory-edit-row p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#itemSettingsContent .inventory-edit-row button {
+  width: auto;
+  min-height: 0;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+#itemSettings hr {
+  border: none;
+  border-top: 1px solid #e0d9cf;
+  margin: 24px 0;
+}

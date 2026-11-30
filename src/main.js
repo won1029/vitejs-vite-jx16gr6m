@@ -181,12 +181,12 @@ async function showItems() {
 
       <section id="studentAuth" style="display: none;">
 <h3>학교 이메일 인증</h3>
-<p>학교 이메일을 인증한 후 물품을 대여할 수 있습니다.</p>
+<p>@hufs.ac.kr로 끝나는 학교 이메일을 입력해 주세요.</p>
 
 <input
   id="studentEmail"
   type="email"
-  placeholder="학번@hufs.ac.kr"
+  placeholder="example@hufs.ac.kr"
 />
 
 <button id="sendOtpBtn" type="button">
@@ -545,7 +545,7 @@ function showEmailForm(item) {
 <input
 id="studentEmail"
 type="email"
-placeholder="학번@hufs.ac.kr"
+placeholder="example@hufs.ac.kr"
 required
 />
 
@@ -560,8 +560,8 @@ required
     event.preventDefault();
     const email = document.querySelector('#studentEmail').value.trim().toLowerCase();
     const error = document.querySelector('#emailError');
-    if (!/^\d{9}@hufs\.ac\.kr$/.test(email)) {
-      error.textContent = '학번 9자리@hufs.ac.kr 형식으로 입력해 주세요.';
+    if (!/^[^\s@]+@hufs\.ac\.kr$/.test(email)) {
+      error.textContent = '@hufs.ac.kr로 끝나는 학교 이메일을 입력해 주세요.';
       return;
     }
     if (email !== DEMO_EMAIL) {
@@ -671,21 +671,51 @@ async function showAdmin() {
     <main>
       <h2>대여 신청 관리</h2>
 
-<div id="adminTabs">
-<button id="loansTab">대여 관리</button>
-<button id="stockTab">재고 관리</button>
-</div>
+      <div id="adminTabs">
+      <button id="loansTab">대여 관리</button>
+      <button id="stockTab">재고 관리</button>
+      <button id="itemsTab">대여 물품 설정</button>
+    </div>
 
       <div id="adminSummary"></div>
 <section id="inventoryManager">
 <h3>물품 재고 관리</h3>
 <div id="adminItems">물품 목록 불러오는 중...</div>
 </section>
+<section id="itemSettings" style="display: none;">
+  <h3>대여 물품 설정</h3>
+
+  <h4>신규 물품 등록</h4>
+
+  <div class="item-add-form">
+  <input
+    id="newItemName"
+    type="text"
+    placeholder="물품명"
+  />
+
+  <input
+    id="newItemQuantity"
+    type="number"
+    min="1"
+    placeholder="수량"
+  />
+
+  <button id="addItemBtn">+ 추가</button>
+</div>
+
+  <p id="itemSettingsError" class="error"></p>
+
+  <hr />
+
+  <h4>등록된 대여 물품</h4>
+  <div id="itemSettingsContent"></div>
+</section>
 
 
 <select id="statusFilter">
 <option value="all">전체 보기</option>
-<option value="pending">승인 대기</option>
+<option value="pending" selected>승인 대기</option>
 <option value="borrowed">대여 중</option>
 <option value="returned">반납 완료</option>
 <option value="overdue">연체만 보기</option>
@@ -706,28 +736,38 @@ async function showAdmin() {
     </main>
   `;
 
-function switchAdminTab(tab) {
-  const stock = tab === 'stock';
-
-document.querySelector('#loansTab')
-.classList.toggle('active', !stock);
-
-document.querySelector('#stockTab')
-.classList.toggle('active', stock);
-
-
-  document.querySelector('#inventoryManager').style.display =
-    stock ? '' : 'none';
-
-  ['adminSummary', 'statusFilter', 'loanList', 'refreshBtn', 'adminError']
-    .forEach(id => {
-      document.getElementById(id).style.display =
-        stock ? 'none' : '';
-    });
-}
+  function switchAdminTab(tab) {
+    const loans = tab === 'loans';
+    const stock = tab === 'stock';
+    const items = tab === 'items';
+  
+    document.querySelector('#loansTab')
+      .classList.toggle('active', loans);
+  
+    document.querySelector('#stockTab')
+      .classList.toggle('active', stock);
+  
+    document.querySelector('#itemsTab')
+      .classList.toggle('active', items);
+  
+    document.querySelector('#inventoryManager').style.display =
+      stock ? '' : 'none';
+  
+    document.querySelector('#itemSettings').style.display =
+      items ? '' : 'none';
+  
+    ['adminSummary', 'statusFilter', 'loanList',
+     'refreshBtn', 'adminError', 'loanSearch']
+      .forEach(id => {
+        document.getElementById(id).style.display =
+          loans ? '' : 'none';
+      });
+  }
 
 document.querySelector('#loansTab')
   .addEventListener('click', () => switchAdminTab('loans'));
+  document.querySelector('#itemsTab')
+  .addEventListener('click', () => switchAdminTab('items'));
 
 document.querySelector('#stockTab')
   .addEventListener('click', () => switchAdminTab('stock'));
@@ -790,7 +830,112 @@ switchAdminTab('loans');
 const adminItems = document.querySelector('#adminItems');
 adminItems.replaceChildren();
 
+const addItemBtn = document.querySelector('#addItemBtn');
+const itemSettingsError = document.querySelector('#itemSettingsError');
 
+addItemBtn.onclick = async () => {
+  const itemName = document
+    .querySelector('#newItemName').value.trim();
+
+  const quantity = Number(
+    document.querySelector('#newItemQuantity').value
+  );
+
+  itemSettingsError.textContent = '';
+
+  if (!itemName || !Number.isSafeInteger(quantity) || quantity < 1) {
+    itemSettingsError.textContent =
+      '물품명과 1 이상의 정수 수량을 입력해 주세요.';
+    return;
+  }
+
+  addItemBtn.disabled = true;
+
+  try {
+    await callApi({
+      action: 'add_item',
+      itemName: itemName,
+      totalQuantity: quantity,
+      ...adminAuth
+    });
+
+    alert('물품이 등록되었습니다.');
+    await showAdmin();
+    document.querySelector('#itemsTab').click();
+
+  } catch (error) {
+    itemSettingsError.textContent = error.message;
+  } finally {
+    addItemBtn.disabled = false;
+  }
+};
+const settingsList =
+  document.querySelector('#itemSettingsContent');
+
+settingsList.replaceChildren();
+const activeList = document.createElement('div');
+
+const inactiveDetails = document.createElement('details');
+inactiveDetails.className = 'inactive-items';
+
+const inactiveTitle = document.createElement('summary');
+const inactiveCount = (response.items || [])
+  .filter(item => !item.is_active).length;
+
+inactiveTitle.textContent = `제외된 물품 (${inactiveCount})`;
+
+const inactiveList = document.createElement('div');
+
+inactiveDetails.append(inactiveTitle, inactiveList);
+settingsList.append(activeList, inactiveDetails);
+
+(response.items || []).forEach(item => {
+  const row = document.createElement('div');
+  row.className = 'inventory-edit-row';
+
+  const name = document.createElement('p');
+  name.textContent = item.item_name;
+
+  const toggleBtn = document.createElement('button');
+
+  toggleBtn.textContent =
+    item.is_active ? '품목 제외' : '품목 복구';
+
+  toggleBtn.className = 'secondary';
+
+  toggleBtn.onclick = async () => {
+    const nextActive = !item.is_active;
+
+    if (!confirm(
+      `${item.item_name}을(를) ${nextActive ? '복구' : '제외'}하시겠습니까?`
+    )) return;
+
+    toggleBtn.disabled = true;
+
+    try {
+      await callApi({
+        action: 'set_item_active',
+        itemId: item.item_id,
+        isActive: nextActive,
+        ...adminAuth
+      });
+
+      await showAdmin();
+      document.querySelector('#itemsTab').click();
+
+    } catch (error) {
+      alert(error.message);
+      toggleBtn.disabled = false;
+    }
+  };
+
+  row.append(name, toggleBtn);
+  if (item.is_active) {
+    activeList.appendChild(row);
+  } else {
+    inactiveList.appendChild(row);
+  }
+});
 (response.items || []).forEach(item => {
   const row = document.createElement('div');
   row.className = 'inventory-edit-row';
@@ -1046,6 +1191,7 @@ if (loan.status === 'pending') {
 
       list.appendChild(card);
     });
+    filterLoans();
   } catch (error) {
     list.textContent = '관리자 목록을 불러오지 못했습니다.';
     document.querySelector('#adminError').textContent = error.message;
