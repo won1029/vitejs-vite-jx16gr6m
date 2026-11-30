@@ -1,0 +1,1318 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f9fb;
+  color: #222;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+p {
+  color: #777;
+}
+
+button {
+  padding: 14px 40px;
+  border: none;
+  border-radius: 10px;
+  background: #3157a5;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 전체 화면 */
+main {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+/* 제목 */
+h2 {
+  font-size: 25px;
+  line-height: 1.4;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 물품 목록 */
+#inventory {
+  width: 100%;
+  max-width: 360px;
+  text-align: left;
+}
+
+/* 물품별 행 */
+.inventory-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 4px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+/* 버튼 */
+button {
+  width: 100%;
+  max-width: 360px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* 관리자 로그인 버튼 */
+main > button:disabled:last-of-type {
+  background: transparent;
+  border: 1px solid #b9c7e0;
+  color: #3157a5;
+}
+
+/* 전체 화면 */
+main {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+/* 제목 */
+h2 {
+  font-size: 25px;
+  line-height: 1.4;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 물품 목록 */
+#inventory {
+  width: 100%;
+  max-width: 360px;
+  text-align: left;
+}
+
+/* 물품별 행 */
+.inventory-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 4px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+/* 버튼 */
+button {
+  width: 100%;
+  max-width: 360px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* 관리자 로그인 버튼 */
+main > button:disabled:last-of-type {
+  background: transparent;
+  border: 1px solid #b9c7e0;
+  color: #3157a5;
+}
+
+/* 물품 선택 화면 */
+#borrowOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+/* 이메일 입력 화면 */
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.email-form input {
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* 돌아가기 버튼 */
+button.secondary {
+  background: white;
+  color: #3157a5;
+  border: 1px solid #b9c7e0;
+}
+
+/* 물품 선택 카드 */
+#borrowOptions button {
+  width: 100%;
+  padding: 18px;
+  background: #ffffff;
+  color: #263246;
+  border: 1px solid #e1e6ef;
+  border-radius: 14px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#borrowOptions button:hover:not(:disabled) {
+  background: #eef4ff;
+  border-color: #5278d4;
+  transform: translateY(-2px);
+}
+
+#borrowOptions button:disabled {
+  background: #f3f4f6;
+  color: #a0a7b3;
+  cursor: not-allowed;
+}
+
+/* 대여 상태 표시 */
+.loan-status {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* 승인 대기 */
+.status-pending {
+  background: #fff3d6;
+  color: #a16207;
+}
+
+/* 대여 중 */
+.status-borrowed,
+.status-return_requested {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* 반납 완료 */
+.status-returned {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* 거절 및 취소 */
+.status-rejected,
+.status-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+#adminSummary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 5px;
+  background: #f4f6fa;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.summary-card strong {
+  font-size: 23px;
+  color: #3157a5;
+}
+.overdue-text {
+  color: #dc2626 !important;
+  font-weight: 600;
+}
+.return-time {
+  color: #15803d !important;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* 관리자 대여 내역 카드 */
+.loan-card {
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px rgba(30, 45, 75, 0.05);
+}
+
+/* 물품명 */
+.loan-card > strong {
+  display: block;
+  font-size: 17px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+/* 상세 정보 */
+.loan-card p {
+  margin: 7px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 관리자 작업 버튼 */
+.loan-card button {
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+/* 대여 상태 표시 */
+.loan-card .loan-status {
+  margin: 4px 0 10px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+  .loan-card {
+    padding: 16px;
+  }
+}
+
+/* 관리자 상태 필터 */
+#statusFilter {
+  width: 100%;
+  padding: 13px 16px;
+  margin: 12px 0 18px;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  background: white;
+  color: #334155;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#statusFilter:focus {
+  outline: 2px solid #93b4f5;
+  outline-offset: 2px;
+}
+
+/* 대시보드 카드 숫자 강조 */
+.summary-card strong {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.summary-card span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* 모바일 화면 최적화 */
+@media (max-width: 480px) {
+  main {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    box-sizing: border-box;
+    padding: 24px 16px;
+  }
+
+  button, input, select {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  #inventory, #borrowOptions, #adminSummary {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* 키보드 접근성 개선 */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* 관리자 재고 관리 영역 */
+#inventoryManager {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 26px 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+}
+
+#inventoryManager h3 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  color: #1e293b;
+}
+
+#adminItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 물품별 수정 카드 */
+.inventory-edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 85px 100px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.inventory-edit-row p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.inventory-edit-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 8px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  color: #1e293b;
+  font-size: 15px;
+  text-align: center;
+}
+
+.inventory-edit-row button {
+  width: 100%;
+  margin: 0;
+  padding: 11px 6px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* 모바일 최적화 */
+@media (max-width: 480px) {
+  #inventoryManager {
+    padding: 14px;
+  }
+
+  .inventory-edit-row {
+    grid-template-columns: minmax(0, 1fr) 90px;
+  }
+
+  .inventory-edit-row button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 관리자 화면 탭 */
+#adminTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin: 20px 0 24px;
+  padding: 5px;
+  background: #f1f5f9;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+#adminTabs button {
+  width: 100%;
+  margin: 0;
+  padding: 13px 8px;
+  background: transparent;
+  color: #64748b;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#adminTabs button:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+/* 현재 선택된 관리자 탭 */
+#adminTabs button.active,
+#adminTabs button.active:hover {
+  background: #3157a5;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(49, 87, 165, 0.18);
+}
+
+/* 관리자 대여 기록 검색창 */
+#loanSearch {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0 20px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#loanSearch::placeholder {
+  color: #94a3b8;
+}
+
+#loanSearch:focus {
+  border-color: #3157a5;
+  box-shadow: 0 0 0 3px rgba(49, 87, 165, 0.12);
+}
+
+/* 학생 로그인 상태 카드 */
+#studentSession:not(:empty) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin: 16px 0 24px;
+  padding: 16px;
+  background: #f0f5ff;
+  border: 1px solid #dbe6fa;
+  border-radius: 14px;
+}
+
+#studentSession span {
+  color: #3157a5;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#studentSession button {
+  width: auto;
+  margin: 0;
+  padding: 9px 14px;
+  background: #ffffff;
+  color: #3157a5;
+  border: 1px solid #c6d5f1;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* 학생용 재고 목록 - 카드형 디자인 */
+#inventory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* 물품 카드 */
+#inventory > * {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 110px;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(30, 58, 100, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 카드 아이콘 */
+#inventory > *::before {
+  content: attr(data-icon);
+  font-size: 24px;
+}
+
+/* 물품 이름 */
+#inventory > * > :first-child {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+/* 남은 재고 표시 */
+#inventory > * > :last-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16803c;
+  background: #ecfdf3;
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+
+/* 카드에 마우스를 올렸을 때 */
+#inventory > *:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(30, 58, 100, 0.09);
+}
+
+/* 대여 버튼 */
+#borrowBtn {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0 24px;
+  padding: 16px;
+  background: #3157a5;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#borrowBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 작은 화면 */
+@media (max-width: 360px) {
+  #inventory {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 학생 이메일 인증 영역 */
+#studentAuth {
+  margin: 24px 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #dfe6f1;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(30, 58, 100, 0.06);
+}
+
+#studentAuth h3 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#studentAuth p {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 이메일·인증번호 입력창 */
+#studentAuth input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0;
+  padding: 14px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 15px;
+  outline: none;
+}
+
+#studentAuth input:focus {
+  border-color: #3157a5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(49, 87, 165, 0.1);
+}
+
+/* 인증 버튼 공통 */
+#studentAuth button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0 18px;
+  padding: 13px 16px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 인증번호 발송 */
+#sendOtpBtn {
+  background: #3157a5;
+  color: #ffffff;
+  border: 1px solid #3157a5;
+}
+
+/* 인증번호 확인 */
+#verifyOtpBtn {
+  background: #edf3ff;
+  color: #3157a5;
+  border: 1px solid #c6d5f1;
+}
+
+/* 버튼 비활성화 */
+#studentAuth button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 인증 결과 메시지 */
+#authStatus {
+  margin: 6px 0 0 !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #studentAuth {
+    padding: 18px 15px;
+  }
+}
+/* ============================================================
+   학생회 대여 시스템 | 디자인 1단계 (기존 JS/Supabase 기능 유지)
+   붙여넣기 위치: 기존 src/style.css 맨 아래
+   이 파일은 선택자와 색상만 덮어쓰며, JS 이벤트/ID를 변경하지 않음
+   NOTE: Pretendard 웹폰트 @import는 병합된 완성본 맨 위에 포함됨.
+   ============================================================ */
+
+:root {
+  --cream: #FAF7F2;
+  --paper: #FFFDFC;
+  --oat: #F1EAE0;
+  --sage: #D6E6DB;
+  --sage-border: #B8D0BE;
+  --sage-text: #365741;
+  --peach: #F4DDC6;
+  --ink: #514C48;
+  --muted: #93877A;
+  --line: #EAE2D8;
+  --warning-bg: #FFF2E3;
+  --warning-ink: #9B7047;
+  --danger-bg: #FBE0DD;
+  --danger-ink: #B52D2D;
+}
+
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-6SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* 기본 화면, 폰트, 버튼 */
+html { background: var(--cream); }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+main {
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: left;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  padding: 30px 20px 40px;
+  gap: 16px;
+}
+h1, h2, h3 {
+  font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+h1 { font-size: 27px; line-height: 1.3; }
+h2 { text-align: left; font-size: 23px; line-height: 1.4; }
+h3 { font-size: 19px; line-height: 1.4; }
+p { color: var(--muted); line-height: 1.6; }
+
+button {
+  background: var(--sage);
+  border: 1px solid var(--sage-border);
+  color: var(--sage-text);
+  border-radius: 13px;
+  min-height: 44px;
+  padding: 12px 15px;
+  max-width: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  transition: background .18s ease, transform .18s ease;
+}
+button:hover:not(:disabled) { background: #C6DCCB; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .52; cursor: not-allowed; transform: none; }
+button.secondary {
+  background: #FFFDFC;
+  color: #766659;
+  border: 1px solid #DFD5C9;
+}
+button.secondary:hover:not(:disabled) { background: #F5F0E9; }
+/* 기존의 비활성 관리자 진입 버튼도 푸른색 대신 베이지로 */
+main > button:disabled:last-of-type {
+  background: transparent;
+  color: #8E8074;
+  border-color: #DDD2C6;
+}
+button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #A6C3AD;
+  outline-offset: 2px;
+}
+
+/* STEP 2 - 학생용 물품 카드 */
+
+#inventory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+#inventory > .inventory-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  background: #fffdfc;
+  border: 1px solid #ece5dd;
+  border-radius: 19px;
+  box-shadow: 0 4px 15px rgba(90, 70, 50, 0.035);
+}
+
+/* 물품 일러스트 영역 */
+#inventory > .inventory-row::before {
+  content: attr(data-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #f5efe7;
+  font-size: 42px;
+}
+
+#inventory > .inventory-row > .item-name {
+  color: #514c48;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+#inventory > .inventory-row > .item-count {
+  color: #68816e;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stock-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eee9e2;
+}
+
+.stock-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #a9c4ab;
+}
+
+#inventory > .inventory-row > .rent-item-btn {
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  padding: 11px 4px;
+  border: none;
+  border-radius: 11px;
+  background: #d6e6db;
+  color: #365741;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#inventory > .inventory-row > .rent-item-btn:disabled {
+  background: #f0edea;
+  color: #a29a92;
+  cursor: not-allowed;
+}
+
+@media (max-width: 360px) {
+  #inventory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #inventory > .inventory-row {
+    padding: 10px;
+  }
+}
+
+/* 학생용 버튼 디자인 통일 */
+#inventory .rent-item-btn,
+#sendOtpBtn,
+#verifyOtpBtn,
+#borrowBtn {
+  background: #D6E6DB;
+  color: #365741;
+  border: 1px solid #BFD3C4;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+#inventory .rent-item-btn:disabled,
+#sendOtpBtn:disabled,
+#verifyOtpBtn:disabled,
+#borrowBtn:disabled {
+  background: #D6E6DB;
+  color: #365741;
+  opacity: 0.55;
+}
+
+/* 관리자 화면 - 아이보리 디자인 통일 */
+
+/* 대여 관리 / 재고 관리 탭 */
+#adminTabs {
+  background: #F5EFE7;
+  border-radius: 17px;
+  padding: 6px;
+  gap: 8px;
+}
+
+#adminTabs button {
+  background: transparent !important;
+  color: #8B7C70 !important;
+  border: none !important;
+  border-radius: 13px;
+  box-shadow: none !important;
+}
+
+#adminTabs button.active {
+  background: #E8DFD2 !important;
+  color: #514C48 !important;
+  box-shadow: none !important;
+}
+
+/* 통계 카드 */
+#adminSummary .summary-card {
+  background: #F5EFE7 !important;
+  border: 1px solid #EAE1D6;
+  border-radius: 17px;
+  box-shadow: none;
+}
+
+#adminSummary .summary-card span {
+  color: #8B7C70 !important;
+}
+
+#adminSummary .summary-card strong {
+  color: #514C48 !important;
+}
+
+/* 신청 내용 확인 화면 중앙 정렬 */
+
+#app main:has(#reviewForm) {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 36px 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+
+  background: #FAF7F2;
+}
+
+#app main:has(#reviewForm) h2 {
+  text-align: center;
+  color: #514C48;
+  font-size: 25px;
+  margin-bottom: 24px;
+}
+
+/* 물품명과 이메일을 베이지 카드로 */
+#reviewItem,
+#reviewEmail {
+  background: #F1EAE0;
+  color: #514C48;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 신청 저장 버튼 */
+#reviewForm {
+  width: 100%;
+  margin: 12px 0 0;
+}
+
+#confirmBtn {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  background: #D6E6DB;
+  color: #365741;
+  border: 1px solid #BFD3C4;
+  border-radius: 15px;
+}
+
+/* 돌아가기 버튼 */
+#app main:has(#reviewForm) #backBtn {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  background: #FFFDFC;
+  color: #8B7665;
+  border: 1px solid #DED3C5;
+  border-radius: 15px;
+}
+
+/* 아이보리 테두리 디자인 통일 */
+
+/* 신청 확인 화면: 물품 / 이메일 */
+#reviewItem,
+#reviewEmail {
+  background: #FFFDFC !important;
+  border: 1px solid #DED3C5 !important;
+  border-radius: 16px;
+  color: #514C48;
+  box-shadow: none !important;
+}
+
+/* 신청 버튼과 돌아가기 버튼 크기 통일 */
+#reviewForm {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+#confirmBtn,
+#app main:has(#reviewForm) #backBtn {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+}
+
+/* 관리자 탭 */
+#adminTabs {
+  background: transparent !important;
+  padding: 0;
+}
+
+#adminTabs button {
+  background: #FFFDFC !important;
+  border: 1px solid #DED3C5 !important;
+  color: #8B7665 !important;
+  box-shadow: none !important;
+}
+
+#adminTabs button.active {
+  background: #FFFDFC !important;
+  border: 2px solid #A8C1AD !important;
+  color: #365741 !important;
+}
+
+/* 관리자 통계 카드 */
+#adminSummary .summary-card {
+  background: #FFFDFC !important;
+  border: 1px solid #DED3C5 !important;
+  box-shadow: none !important;
+}
+
+#adminSummary .summary-card strong {
+  color: #514C48 !important;
+}
+
+/* 대여 내역 / 재고 관리 카드 */
+#loanList .loan-card,
+#adminItems .inventory-edit-row {
+  background: #FFFDFC !important;
+  border: 1px solid #DED3C5 !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+}
+
+/* 정보 카드와 버튼을 가운데로 모으기 */
+
+/* 신청 확인 화면 */
+#reviewItem,
+#reviewEmail,
+#reviewForm,
+#app main:has(#reviewForm) #backBtn {
+  width: min(100%, 340px) !important;
+  max-width: 340px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+#reviewItem,
+#reviewEmail {
+  text-align: center;
+  padding: 16px !important;
+}
+
+#confirmBtn {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* 관리자 화면도 중앙에 모으기 */
+#adminTabs,
+#adminSummary,
+#loanList,
+#inventoryManager {
+  width: min(100%, 420px);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* 관리자 통계 카드 */
+#adminSummary .summary-card {
+  text-align: center;
+}
+
+/* 관리자 로그인 화면 중앙 정렬 */
+
+#app main:has(#adminForm) {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  background: #FAF7F2;
+}
+
+#app main:has(#adminForm) h2 {
+  text-align: center;
+  color: #514C48;
+  margin: 0 0 16px;
+}
+
+#adminForm {
+  width: min(100%, 340px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 auto;
+}
+
+#adminCode {
+  width: 100%;
+  box-sizing: border-box;
+  background: #FFFDFC !important;
+  border: 1px solid #DED3C5 !important;
+  border-radius: 16px;
+  color: #514C48;
+  padding: 16px;
+}
+
+#adminForm button {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  background: #D6E6DB !important;
+  color: #365741 !important;
+  border: 1px solid #BFD3C4 !important;
+  border-radius: 15px;
+}
+
+#app main:has(#adminForm) #backBtn {
+  width: min(100%, 340px) !important;
+  margin: 0 auto;
+  background: #FFFDFC !important;
+  color: #8B7665 !important;
+  border: 1px solid #DED3C5 !important;
+  border-radius: 15px;
+}
+
+/* 학생 인증 완료 창 - 파란색 제거 */
+
+#studentSession {
+  width: min(100%, 420px);
+  box-sizing: border-box;
+  margin: 16px auto 24px;
+  padding: 16px;
+  background: #FFFDFC !important;
+  border: 1px solid #DED3C5 !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#studentSession:empty {
+  display: none;
+}
+
+#studentSession span {
+  color: #514C48 !important;
+  background: transparent !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+#studentSession button {
+  width: auto;
+  margin: 0;
+  background: #FFFDFC !important;
+  color: #8B7665 !important;
+  border: 1px solid #DED3C5 !important;
+  border-radius: 12px;
+}
+
+/* 대여 신청 완료 화면 */
+
+#app main.complete-page {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FAF7F2;
+}
+
+.complete-card {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+  padding: 28px 20px;
+  background: #FFFDFC;
+  border: 1px solid #DED3C5;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.complete-card h2 {
+  margin: 0 0 24px;
+  color: #514C48;
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.complete-status {
+  padding: 16px;
+  border: 1px solid #DED3C5;
+  border-radius: 14px;
+  color: #514C48;
+  background: #FFFDFC;
+  margin-bottom: 16px;
+}
+
+.complete-desc {
+  color: #8B7C70;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.complete-card #homeBtn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 15px;
+  background: #D6E6DB;
+  border: 1px solid #BFD3C4;
+  border-radius: 14px;
+  color: #365741;
+  font-weight: 700;
+}
