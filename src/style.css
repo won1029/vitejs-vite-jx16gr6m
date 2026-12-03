@@ -1414,3 +1414,116 @@ textarea:focus-visible {
   border-top: 1px solid #e0d9cf;
   margin: 24px 0;
 }
+/* 학생용 내 대여 현황 */
+#myLoansList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.my-loan-card {
+  background: #fffdfb;
+  border: 1px solid #e0d8cc;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.my-loan-card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #49443e;
+}
+
+.my-loan-card p {
+  margin: 6px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #827465;
+}
+
+.my-loan-card .my-loan-status {
+  display: inline-block;
+  background: #e0ece3;
+  color: #355b44;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+#refreshMyLoans,
+#myLoansBack {
+  margin-top: 8px;
+}
+.my-loan-status[data-status="pending"] {
+  background: #fff0cf;
+  color: #906b22;
+}
+
+.my-loan-status[data-status="borrowed"] {
+  background: #dcece0;
+  color: #355b44;
+}
+
+.my-loan-status[data-status="rejected"] {
+  background: #f9dfe0;
+  color: #a34c50;
+}
+
+.my-loan-status[data-status="returned"] {
+  background: #dfe9f5;
+  color: #48678c;
+}
+
+.my-loan-status[data-status="overdue"] {
+  background: #f6d2d2;
+  color: #a32626;
+}
+
+.my-loan-status[data-status="return_requested"] {
+  background: #ede4f5;
+  color: #765292;
+}
+
+.my-loan-status[data-status="cancelled"] {
+  background: #eeeeee;
+  color: #777777;
+}
+#myLoansFilter {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 12px 0 4px;
+  border: 1px solid #dcd5cb;
+  border-radius: 10px;
+  background: #fffdfb;
+  color: #49443e;
+  font-size: 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+#myLoansList .my-loan-card[hidden] {
+  display: none !important;
+}
+#myLoansEmpty {
+  text-align: center;
+  color: #968b80;
+  font-size: 14px;
+  padding: 32px 10px;
+}
+
+#myLoansEmpty[hidden] {
+  display: none !important;
+}
+#searchEmpty {
+  text-align: center;
+  color: #968b80;
+  font-size: 14px;
+  padding: 32px 10px;
+}
+
+#searchEmpty[hidden] {
+  display: none !important;
+}

@@ -37,7 +37,152 @@ async function callApi(body) {
   if (data?.error) throw new Error(data.error);
   return data;
 }
+async function showMyLoans() {
+  app.innerHTML = `
+    <main>
+      <h2>내 대여 현황</h2>
+      <p>신청한 물품의 진행 상태를 확인할 수 있습니다.</p>
+      <select id="myLoansFilter">
+      <option value="active" selected>진행 중인 대여</option>
+      <option value="pending">승인 대기</option>
+      <option value="borrowed">대여 승인</option>
+      <option value="returned">반납 완료</option>
+      <option value="rejected">신청 거절</option>
+      <option value="overdue">연체</option>
+      <option value="all">전체 내역</option>
+    </select>
+      <div id="myLoansList">불러오는 중...</div>
 
+      <button class="secondary" id="refreshMyLoans">
+        현황 새로고침
+      </button>
+
+      <button class="secondary" id="myLoansBack">
+        돌아가기
+      </button>
+    </main>
+  `;
+
+  document.querySelector('#myLoansBack')
+    .addEventListener('click', showItems);
+
+  document.querySelector('#refreshMyLoans')
+    .addEventListener('click', showMyLoans);
+
+  const list = document.querySelector('#myLoansList');
+
+  try {
+    const response = await callApi({
+      action: 'my_loans'
+    });
+
+    const loans = response.loans || [];
+
+    list.replaceChildren();
+
+    if (loans.length === 0) {
+      list.textContent = '아직 대여 신청 내역이 없습니다.';
+      return;
+    }
+
+    const labels = {
+      pending: '승인 대기',
+      borrowed: '대여 승인',
+      rejected: '신청 거절',
+      returned: '반납 완료',
+      return_requested: '반납 확인 대기',
+      cancelled: '신청 취소'
+    };
+
+    const formatDate = value =>
+      new Date(value).toLocaleString('ko-KR', {
+        timeZone: 'Asia/Seoul'
+      });
+
+    loans.forEach(loan => {
+      const card = document.createElement('div');
+      card.className = 'my-loan-card';
+
+      const overdue =
+        loan.status === 'borrowed' &&
+        loan.due_at &&
+        new Date(loan.due_at) < new Date();
+
+      const name = document.createElement('h3');
+      name.textContent =
+        loan.items?.item_name || '대여 물품';
+
+      const status = document.createElement('p');
+      status.className = 'my-loan-status';
+status.dataset.status = overdue ? 'overdue' : loan.status;
+card.dataset.status = overdue ? 'overdue' : loan.status;
+      status.textContent = overdue
+        ? '연체'
+        : labels[loan.status] || loan.status;
+
+      const requested = document.createElement('p');
+      requested.textContent =
+        '신청 일시: ' + formatDate(loan.requested_at);
+
+      card.append(name, status, requested);
+
+      if (loan.due_at) {
+        const due = document.createElement('p');
+        due.textContent =
+          '반납 기한: ' + formatDate(loan.due_at);
+
+        card.appendChild(due);
+      }
+
+      if (loan.returned_at) {
+        const returned = document.createElement('p');
+        returned.textContent =
+          '반납 일시: ' + formatDate(loan.returned_at);
+
+        card.appendChild(returned);
+      }
+
+      if (loan.status === 'pending') {
+        const notice = document.createElement('p');
+        notice.textContent =
+          '승인 결과는 이메일로 안내드립니다.';
+        card.appendChild(notice);
+      }
+
+      list.appendChild(card);
+    });
+    const filter = document.querySelector('#myLoansFilter');
+
+    function filterMyLoans() {
+      const selected = filter.value;
+      const activeStatuses = [
+        'pending',
+        'borrowed',
+        'overdue',
+        'return_requested'
+      ];
+    
+      const cards = list.querySelectorAll('.my-loan-card');
+    
+      cards.forEach(card => {
+        const status = card.dataset.status;
+    
+        card.hidden = !(
+          selected === 'all' ||
+          (selected === 'active' &&
+            activeStatuses.includes(status)) ||
+          selected === status
+        );
+      });
+      
+    }
+    
+    filter.addEventListener('change', filterMyLoans);
+    filterMyLoans();
+  } catch (error) {
+    list.textContent = error.message;
+  }
+}
 function getLoanDueDate(loan) {
   // DB에 반납 기한이 저장된 경우
   if (loan.due_at) {
@@ -209,9 +354,14 @@ async function showItems() {
 <p id="authStatus"></p>
 
 </section>
+<button id="myLoansBtn" class="secondary" style="display:none">
+  내 대여 현황
+</button>
 
-      <div id="inventory">불러오는 중...</div>
-      <button id="borrowBtn" disabled style="display:none">대여하기</button>
+<div id="inventory">불러오는 중...</div>
+
+<button id="borrowBtn" disabled style="display:none">대여하기</button>
+      
       <p>관리자이신가요?</p>
       <button id="adminBtn" class="secondary">관리자 로그인</button>
     </main>
@@ -256,6 +406,9 @@ if (user?.email_confirmed_at && user.email) {
   });
 
   sessionBox.append(info, logoutBtn);
+  const myLoansBtn = document.querySelector('#myLoansBtn');
+  myLoansBtn.style.display = ''; 
+  myLoansBtn.addEventListener('click', showMyLoans);
 }
 
 
@@ -805,7 +958,7 @@ switchAdminTab('loans');
   if (!notice) {
     notice = document.createElement('p');
     notice.id = 'searchEmpty';
-    notice.textContent = '검색 결과가 없습니다.';
+    notice.textContent = '해당하는 대여 내역이 없습니다.';
     list.appendChild(notice);
   }
 
@@ -1038,7 +1191,19 @@ document.querySelector('#adminSummary').insertAdjacentHTML(
       list.textContent = '신청 내역이 없습니다.';
       return;
     }
-
+    const priority = {
+      pending: 0,
+      borrowed: 1,
+      return_requested: 2,
+      returned: 3,
+      rejected: 4,
+      cancelled: 5
+    };
+    
+    loans.sort((a, b) =>
+      (priority[a.status] ?? 99) -
+      (priority[b.status] ?? 99)
+    );
     loans.forEach(loan => {
       const card = document.createElement('div');
       card.className = 'loan-card';
