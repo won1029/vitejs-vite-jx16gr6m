@@ -174,6 +174,29 @@ card.dataset.status = overdue ? 'overdue' : loan.status;
           selected === status
         );
       });
+      let emptyMessage = list.querySelector('#myLoansEmpty');
+
+if (!emptyMessage) {
+  emptyMessage = document.createElement('p');
+  emptyMessage.id = 'myLoansEmpty';
+  list.appendChild(emptyMessage);
+}
+
+const emptyLabels = {
+  active: '진행 중인 대여가 없습니다.',
+  pending: '승인 대기 중인 신청이 없습니다.',
+  borrowed: '승인된 대여 내역이 없습니다.',
+  returned: '반납 완료 내역이 없습니다.',
+  rejected: '거절된 신청 내역이 없습니다.',
+  overdue: '연체된 물품이 없습니다.',
+  all: '대여 내역이 없습니다.'
+};
+
+emptyMessage.textContent =
+  emptyLabels[selected] || '해당하는 대여 내역이 없습니다.';
+
+emptyMessage.hidden =
+  [...cards].some(card => !card.hidden);
       
     }
     

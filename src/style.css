@@ -1527,3 +1527,13 @@ textarea:focus-visible {
 #searchEmpty[hidden] {
   display: none !important;
 }
+#myLoansEmpty {
+  text-align: center;
+  color: #968b80;
+  font-size: 14px;
+  padding: 32px 10px;
+}
+
+#myLoansEmpty[hidden] {
+  display: none !important;
+}
